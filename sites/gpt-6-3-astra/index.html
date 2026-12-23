@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0e">
+  <meta name="description" content="Uma noite de sete anos. Três sinos. Descubra Véspera Oca, um RPG de ação e aventura em fantasia sombria, e entre na lista de desejos.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Véspera Oca — RPG de ação e aventura</title>
+  <link rel="icon" href="assets/emblema.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/scene0.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4.8L5 21Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 32 18"><path d="M1 9h29M21 1q4 6 10 8-6 2-10 8"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1.7 9.5 2.5 10.3 12 12-9.5 1.7-10.3 2.5-12 12C10.3 14.5 9.5 13.7 0 12 9.5 10.3 10.3 9.5 12 0Z"/></symbol>
+    <symbol id="flourish" viewBox="0 0 160 34">
+      <path d="M0 17h152m-73 0c28-1 43-3 56-15l-13 15 13 15C122 20 107 18 79 17Zm55 0 11-8 11 8-11 8Z" stroke-width="1"/>
+      <path d="m16 17 30-1.5 30 1.5-30 1.5zm105 0 24-2 15 2-15 2Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="world" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13"/><path d="m18 1 2.5 14.5L35 18l-14.5 2.5L18 35l-2.5-14.5L1 18l14.5-2.5Zm-9 8 4 4m10 10 4 4m0-18-4 4M13 23l-4 4"/></symbol>
+    <symbol id="fight" viewBox="0 0 36 36"><path d="M11 21 7 17 3 5l12 4 4 4m2 10 9 9 2-2-9-9m-4 7 9-9m-4 7L7 9m6 1 1 3m9 8 5-5 4-12-12 4-5 5m-7 6 9 9m-4-7-9 9 2 2 9-9m-4 3L29 8"/></symbol>
+    <symbol id="choices" viewBox="0 0 36 36"><path d="M18 35V14l-5-6 5-6 5 6-5 6m0 15 12-12v-6l4 4-4 4m-12 6L6 13V7l-4 4 4 4M10 30l8-5 8 5"/></symbol>
+    <symbol id="bell" viewBox="0 0 36 36"><path d="M15 7V5a3 3 0 0 1 6 0v2m-3 0C6 7 12 20 4 25q14-3 28 0C24 20 30 7 18 7ZM4 28q14-3 28 0m-17 1a3 3 0 1 0 6 0m-7-17-2 8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <a class="skip" href="#apresentacao">Ir ao conteúdo</a>
+  <header class="masthead">
+    <div class="bar">
+      <a href="#apresentacao" class="brand" aria-label="Véspera Oca, início">
+        <img src="assets/emblema.svg" width="46" height="52" alt="">Véspera Oca
+      </a>
+      <nav aria-label="Principal" id="menu">
+        <a href="#apresentacao" aria-current="location">Início</a>
+        <a href="#universo">Universo</a>
+        <a href="#lista-de-desejos">Lançamento</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="som" class="sound" aria-pressed="false" aria-label="Som ambiente" title="Ativar som ambiente" hidden>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">Ativar som</span>
+        </button>
+        <a class="wish-link" href="#lista-de-desejos">
+          <svg aria-hidden="true"><use href="#bookmark"/></svg> Lista de desejos
+        </a>
+        <button id="toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false" hidden><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="apresentacao" aria-labelledby="titulo">
+      <div class="panorama" aria-hidden="true">
+        <img class="view current" src="assets/scene0.webp" alt="" width="2880" height="1620" fetchpriority="high">
+        <img class="view" src="assets/scene1.webp" alt="" width="2400" height="1350" fetchpriority="low">
+        <img class="view" src="assets/scene2.webp" alt="" width="2400" height="1350" fetchpriority="low">
+        <div class="flame"></div>
+      </div>
+      <div class="motes" aria-hidden="true"></div>
+      <div class="intro">
+        <div class="eyebrow flanked">3º trimestre de 2028</div>
+        <h1 id="titulo">
+          <span class="title-top">Véspera</span>
+          <span class="title-bottom"><svg aria-hidden="true"><use href="#flourish"/></svg><span>Oca</span><svg aria-hidden="true"><use href="#flourish"/></svg></span>
+        </h1>
+        <p class="tagline">O sol parou de nascer.<br><em>Alguém precisa lembrar por quê.</em></p>
+        <p class="synopsis">Há sete anos, Orvalma vive na escuridão. Você é Ilca, uma sineira sem sombra que ouve os mortos. Encontre os três sinos que selaram o céu e decida o que merece ser lembrado.</p>
+        <div class="actions">
+          <a href="#lista-de-desejos" class="button gold"><svg aria-hidden="true"><use href="#bookmark"/></svg>Lista de desejos</a>
+          <a href="#universo" class="button ghost">Explorar o universo<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <ul class="platforms" aria-label="Plataformas">
+          <li>PC</li><li>PlayStation 5</li><li>Xbox Series X|S</li>
+        </ul>
+        <a href="#universo" aria-label="Rolar até O universo" class="scroll">
+          <svg viewBox="0 0 40 54" aria-hidden="true"><path d="M20 0v26m0-14 6 9-6 9-6-9Z"/><path d="m6 28 14 11 14-11M12 40l8 6 8-6"/></svg>
+        </a>
+        <div class="gallery" role="group" aria-label="Paisagens de Orvalma" hidden>
+          <span aria-live="polite" class="sr" id="landscape">Candeal sob a lua, paisagem 1 de 3</span>
+          <span aria-hidden="true" class="count"><span>01</span><i></i>03</span>
+          <button type="button" class="circle previous" aria-label="Paisagem anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="circle next" aria-label="Próxima paisagem"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="universo" aria-labelledby="reino">
+      <div class="bell-art">
+        <img src="assets/sino.webp" width="1430" height="1404" alt="Um imenso sino de bronze suspenso no bosque de Orvalma" loading="lazy">
+        <div class="chime" hidden>
+          <button type="button" id="tocar"><svg aria-hidden="true"><use href="#bell"/></svg><span>Tocar o sino</span></button>
+          <span class="sr" id="note" role="status"></span>
+        </div>
+      </div>
+      <div class="lore">
+        <div class="eyebrow">RPG de ação e aventura</div>
+        <h2 id="reino">O universo</h2>
+        <p>O rei Aldemar trocou o amanhecer pela vida da filha. Três sinos selaram o acordo. Desde então, Orvalma vive à luz de lamparinas. Quem morre no escuro vira um Oco, um corpo que repete o último gesto até que alguém o ouça.</p>
+        <div class="features">
+          <details name="lendas" open>
+            <summary><svg aria-hidden="true"><use href="#world"/></svg><h3>Mundo</h3></summary>
+            <div>
+              <h4>Um reino preso na mesma noite</h4>
+              <p>Atravesse os Alagados de Sal, a cidade vertical de Candeal e o Bosque dos Enforcados de Vidro. Vilas iluminadas oferecem abrigo e comércio. No escuro, os caminhos e seus habitantes mudam. Reacender um farol abre rotas e atrai quem lucra com a escuridão.</p>
+            </div>
+          </details>
+          <details name="lendas">
+            <summary><svg aria-hidden="true"><use href="#fight"/></svg><h3>Combate</h3></summary>
+            <div>
+              <h4>Aço, chama e escuta</h4>
+              <p>Alterne entre o malho de sineira, lâminas curtas e uma lanterna que serve de arma e escudo. A cada aparo no ritmo certo, o sino de Ilca ressoa e quebra a postura do inimigo. O óleo é limitado. Gastar luz para ferir significa enxergar menos.</p>
+            </div>
+          </details>
+          <details name="lendas">
+            <summary><svg aria-hidden="true"><use href="#choices"/></svg><h3>Escolhas e narrativa</h3></summary>
+            <div>
+              <h4>O que você decide lembrar</h4>
+              <p>Ilca ouve as últimas palavras dos mortos. Cumpra um pedido, guarde o segredo ou use-o contra os vivos. Suas decisões alteram alianças com a Guarda do Pavio, os Barqueiros e a corte sem rosto. Delas dependem vilas inteiras e o desfecho da história. Em um dos finais, a noite continua.</p>
+            </div>
+          </details>
+          <details name="lendas">
+            <summary><svg aria-hidden="true"><use href="#bell"/></svg><h3>Trilha e progressão</h3></summary>
+            <div>
+              <h4>Os badalos</h4>
+              <p>Fragmentos de sino liberam habilidades de Vigília para defesa e suporte, de Brasa para dano e fogo e de Murmúrio para furtividade e contato com os Ocos. A cada sino recuperado, novas vozes e instrumentos se juntam à música das regiões.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="lista-de-desejos" aria-labelledby="lista">
+      <div class="release">
+        <div class="eyebrow">Lançamento previsto</div>
+        <h2 id="lista">Lista de desejos</h2>
+        <p class="date">3º trimestre de 2028</p>
+        <p>Faça seu pré-registro para acompanhar o lançamento de Véspera&nbsp;Oca.</p>
+        <dl>
+          <div><dt>Estúdio</dt><dd>Lanterna Torta</dd></div>
+          <div><dt>Plataformas</dt><dd>PC, PlayStation&nbsp;5 e Xbox&nbsp;Series&nbsp;X|S</dd></div>
+          <div><dt>Classificação</dt><dd><span class="age">16</span>Não recomendado para menores de 16 anos</dd></div>
+          <div><dt>Edição Padrão</dt><dd>Jogo base</dd></div>
+          <div><dt>Edição Colecionador</dt><dd>Jogo base, livro de arte, mapa de Orvalma, trilha sonora e réplica do sino de Ilca</dd></div>
+        </dl>
+      </div>
+      <div class="register">
+        <svg class="gem" aria-hidden="true"><use href="#star"/></svg>
+        <form id="inscricao" method="post">
+          <h3>Pré-registro</h3>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" maxlength="100" pattern=".*\S.*" required>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" maxlength="254" required>
+          <label for="plataforma">Plataforma preferida</label>
+          <div class="select">
+            <select id="plataforma" name="plataforma" required>
+              <option value="">Selecione a plataforma</option>
+              <option>PC</option>
+              <option>PlayStation 5</option>
+              <option>Xbox Series X|S</option>
+            </select>
+          </div>
+          <label class="opt"><input name="novidades" type="checkbox"> Quero receber novidades do jogo (simulação)</label>
+          <button type="submit" class="button gold" disabled><svg aria-hidden="true"><use href="#bookmark"/></svg>Entrar na lista de desejos</button>
+          <noscript><p>Ative o JavaScript para testar a inscrição.</p></noscript>
+        </form>
+        <div class="success" hidden>
+          <svg class="seal" aria-hidden="true"><use href="#check"/></svg>
+          <h3 tabindex="-1">Inscrição confirmada</h3>
+          <p id="confirmacao" role="status"></p>
+          <button class="button ghost" id="again" type="button">Simular outra inscrição</button>
+        </div>
+        <p class="privacy">Demonstração. Nenhum dado é enviado ou armazenado.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <img src="assets/emblema.svg" width="34" height="39" alt="">
+    <p>Véspera Oca é um jogo fictício. Estúdio Lanterna Torta, produção demonstrativa.</p>
+    <a href="#apresentacao">Voltar ao início <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

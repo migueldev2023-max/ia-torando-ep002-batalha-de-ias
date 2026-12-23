@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #222222;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+header, main, footer {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+nav a { margin-right: 12px; }
+
+section {
+  border: 1px solid #cccccc;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+a { color: #222222; }
+
+.botao, button {
+  display: inline-block;
+  border: 1px solid #cccccc;
+  background: #f5f5f5;
+  color: #222222;
+  padding: 8px 12px;
+  margin: 0 8px 8px 0;
+  font: inherit;
+  text-decoration: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #cccccc;
+  padding: 8px;
+  text-align: left;
+}
+
+label { display: block; }
+
+input:not([type="checkbox"]), select {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #cccccc;
+  padding: 8px;
+  font: inherit;
+}

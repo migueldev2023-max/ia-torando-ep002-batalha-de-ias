@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR" data-hora="noite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Véspera Oca | Lista de desejos</title>
+  <meta name="description" content="RPG de ação e aventura em fantasia sombria. O sol parou de nascer. Alguém precisa lembrar por quê. Previsão: 3º trimestre de 2028.">
+  <meta name="theme-color" content="#071213">
+  <meta property="og:title" content="Véspera Oca">
+  <meta property="og:description" content="O sol parou de nascer. Alguém precisa lembrar por quê.">
+  <meta property="og:image" content="assets/cena/largo-cartaz.webp">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fontes/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/piazzolla.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/som.js" defer></script>
+  <script src="js/cena.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cenário fixo: aparece na primeira e na última seção. Sem WebGL, ficam as imagens. -->
+  <div class="palco" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 19/20)" srcset="assets/cena/alto-cartaz.webp">
+      <img class="cartaz" src="assets/cena/largo-cartaz.webp" alt="" fetchpriority="high">
+    </picture>
+    <picture>
+      <source media="(max-aspect-ratio: 19/20)" srcset="assets/cena/alto-manha.webp">
+      <img class="manha" src="assets/cena/largo-manha.webp" alt="" loading="lazy">
+    </picture>
+    <canvas id="cena"></canvas>
+  </div>
+  <img class="lanterna" src="assets/cena/lanterna.webp" alt="" width="160" height="240" aria-hidden="true">
+
+  <header class="topo">
+    <p class="marca"><a href="#apresentacao"><strong>Véspera Oca</strong></a></p>
+    <nav aria-label="Principal">
+      <a href="#apresentacao">Apresentação</a>
+      <a href="#universo">Universo</a>
+      <a href="#lista-de-desejos">Lista de desejos</a>
+    </nav>
+    <button class="som" type="button" aria-pressed="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 4.2-1 6.2-2.5 7.5h16c-1.500-1.300-2.5-3.300-2.5-7.5A5.5 5.5 0 0 0 12 3Z"/><path d="M10 19a2 2 0 0 0 4 0"/><path class="risco" d="m4 3 17 18"/></svg>
+      <span>Som</span>
+    </button>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section id="apresentacao" aria-labelledby="titulo">
+      <button class="tocar" type="button" hidden><span>Tocar o sino</span></button>
+
+      <div class="abertura">
+        <h1 id="titulo">
+          <span class="so-leitor">Véspera Oca</span>
+          <svg viewBox="-44 -700 2936 1366" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="1500" cy="300" r="1500">
+                <stop offset="0" class="g0"/><stop offset=".40" class="g1"/><stop offset="1" class="g2"/>
+              </radialGradient>
+            </defs>
+            <path class="cheia" d="M385 -539 330 -555V-599Q357 -603 382 -606Q408 -610 428 -612Q447 -615 455 -614Q464 -613 476 -600Q488 -587 492 -578L370 -84Q364 -73 350 -60Q336 -47 319 -34Q302 -20 284 -8Q267 3 251 10Q242 9 224 5Q205 1 188 -4Q170 -10 160 -13Q157 -15 147 -24Q137 -34 128 -45Q119 -56 117 -62L5 -528L-37 -560L-16 -615Q-1 -614 16 -612Q32 -611 48 -608Q64 -606 76 -603Q88 -600 94 -598Q100 -592 106 -583Q112 -574 115 -567L214 -95L274 -78L179 -530Q177 -541 182 -562Q186 -584 191 -604H216L291 -243Q292 -238 294 -207Q295 -176 297 -136Q297 -131 298 -126ZM645 -201Q647 -154 661 -126Q676 -94 697 -82Q718 -69 732 -69Q736 -69 752 -70Q767 -70 788 -71Q810 -72 831 -73Q852 -74 866 -74V-29Q849 -23 826 -16Q802 -10 778 -4Q754 1 735 6Q716 10 709 10Q663 10 624 -14Q585 -37 560 -84Q536 -131 536 -202Q536 -251 544 -294Q551 -336 561 -356Q569 -368 590 -386Q612 -403 638 -420Q663 -437 685 -448Q707 -460 718 -460Q774 -460 810 -442Q845 -423 863 -372Q881 -322 881 -225ZM645 -247 774 -269Q774 -328 762 -362Q749 -396 712 -397Q704 -398 694 -397Q685 -396 675 -392Q662 -385 654 -338Q647 -301 645 -247ZM666 -519 638 -553 776 -688 831 -634 830 -604Q807 -592 779 -577Q751 -562 722 -547Q692 -532 666 -519ZM1137 10Q1127 10 1104 9Q1081 8 1051 6Q1022 4 995 1Q968 -1 949 -3L951 -152L1006 -153L1027 -76Q1043 -71 1063 -66Q1083 -61 1102 -58Q1120 -55 1129 -55Q1135 -55 1141 -63Q1147 -71 1152 -83Q1157 -96 1157 -106Q1157 -124 1147 -136Q1137 -149 1116 -162Q1095 -175 1060 -193Q1019 -216 995 -235Q971 -253 961 -274Q951 -295 951 -321Q951 -334 952 -348Q953 -361 957 -371Q965 -383 980 -399Q995 -414 1012 -428Q1030 -442 1045 -451Q1060 -460 1068 -460Q1081 -460 1103 -459Q1125 -458 1151 -457Q1177 -456 1201 -455Q1225 -453 1240 -451L1237 -325H1176L1169 -378Q1165 -380 1150 -383Q1135 -386 1117 -388Q1099 -391 1084 -393Q1069 -395 1064 -395Q1058 -395 1053 -391Q1049 -387 1046 -379Q1044 -371 1044 -357Q1044 -339 1055 -325Q1067 -311 1084 -301Q1101 -291 1117 -281Q1136 -269 1161 -255Q1186 -241 1209 -225Q1232 -208 1247 -189Q1262 -169 1262 -146Q1262 -135 1261 -121Q1260 -107 1255 -93Q1248 -80 1233 -63Q1219 -45 1201 -29Q1184 -12 1167 -1Q1150 10 1137 10ZM1546 -460Q1588 -460 1624 -437Q1661 -413 1684 -366Q1706 -319 1706 -246Q1706 -195 1699 -154Q1693 -113 1682 -91Q1673 -80 1652 -63Q1631 -47 1606 -30Q1581 -13 1560 -2Q1538 10 1529 10Q1520 10 1498 7Q1475 3 1448 0V104L1488 120V165Q1479 167 1462 170Q1446 172 1428 175Q1409 178 1396 180Q1382 182 1378 182Q1375 182 1366 175Q1358 167 1350 159Q1342 150 1342 147L1348 -17V-387L1312 -401V-443Q1321 -445 1337 -448Q1352 -450 1368 -453Q1384 -456 1397 -458Q1410 -460 1413 -460Q1416 -460 1425 -453Q1433 -445 1441 -437Q1448 -429 1448 -425V-389Q1465 -402 1487 -419Q1509 -435 1526 -448Q1543 -460 1546 -460ZM1535 -379Q1533 -379 1517 -373Q1502 -366 1484 -358Q1465 -349 1452 -342V-73Q1467 -67 1489 -62Q1512 -56 1532 -53Q1553 -50 1561 -52Q1572 -54 1580 -71Q1588 -88 1592 -127Q1596 -166 1596 -232Q1596 -284 1585 -317Q1574 -349 1560 -364Q1546 -379 1535 -379ZM1885 -201Q1887 -154 1901 -126Q1916 -94 1937 -82Q1958 -69 1972 -69Q1976 -69 1992 -70Q2007 -70 2028 -71Q2050 -72 2071 -73Q2092 -74 2106 -74V-29Q2089 -23 2066 -16Q2042 -10 2018 -4Q1994 1 1975 6Q1956 10 1949 10Q1903 10 1864 -14Q1825 -37 1800 -84Q1776 -131 1776 -202Q1776 -251 1784 -294Q1791 -336 1801 -356Q1809 -368 1830 -386Q1852 -403 1878 -420Q1903 -437 1925 -448Q1947 -460 1958 -460Q2014 -460 2050 -442Q2085 -423 2103 -372Q2121 -322 2121 -225ZM1885 -247 2014 -269Q2014 -328 2002 -362Q1989 -396 1952 -397Q1944 -398 1934 -397Q1925 -396 1915 -392Q1902 -385 1894 -338Q1887 -301 1885 -247ZM2256 10Q2253 10 2244 2Q2236 -5 2228 -14Q2220 -22 2220 -25V-388L2183 -401V-443L2197 -446Q2210 -448 2228 -452Q2247 -455 2262 -458Q2278 -460 2282 -460Q2285 -460 2295 -452Q2305 -444 2314 -434Q2322 -425 2322 -422L2320 -382Q2333 -396 2346 -410Q2359 -423 2370 -434Q2382 -446 2390 -453Q2397 -460 2399 -460Q2412 -460 2434 -454Q2456 -449 2468 -445Q2470 -439 2472 -428Q2475 -417 2475 -410Q2475 -407 2471 -397Q2467 -387 2462 -376Q2456 -365 2451 -356Q2446 -348 2444 -348Q2438 -350 2428 -354Q2419 -357 2408 -360Q2398 -363 2389 -363Q2386 -363 2378 -360Q2371 -358 2362 -354Q2354 -350 2344 -345Q2334 -340 2324 -334V-70L2378 -54V-8L2367 -7Q2356 -5 2339 -2Q2322 1 2304 4Q2286 6 2273 8Q2260 10 2256 10ZM2647 10Q2600 10 2568 -8Q2537 -25 2522 -55Q2507 -85 2507 -122Q2507 -145 2512 -170Q2518 -196 2531 -219L2741 -248V-308Q2741 -340 2730 -355Q2718 -370 2692 -372Q2679 -373 2656 -373Q2632 -373 2604 -372Q2577 -372 2553 -371L2539 -388L2556 -457Q2590 -459 2620 -460Q2650 -460 2677 -460Q2704 -459 2730 -457Q2745 -455 2764 -441Q2783 -427 2802 -406Q2820 -385 2832 -364Q2845 -343 2845 -328V-65L2881 -50V-7Q2860 -3 2838 0Q2816 4 2799 7Q2782 10 2778 10Q2775 10 2766 3Q2758 -4 2751 -12Q2744 -21 2744 -25V-60Q2728 -48 2712 -35Q2687 -17 2669 -4Q2651 10 2647 10ZM2613 -173Q2612 -166 2611 -157Q2609 -143 2609 -129Q2609 -103 2618 -87Q2627 -71 2658 -71Q2663 -71 2679 -78Q2695 -84 2716 -95Q2728 -101 2741 -108V-200Z"/>
+            <path class="oca" transform="translate(1548 644)" d="M171 -541Q166 -506 161 -472Q156 -437 154 -396Q151 -356 151 -304Q151 -235 158 -188Q165 -140 182 -111Q194 -90 213 -77V-529Q213 -539 220 -562Q228 -584 238 -610Q242 -612 248 -614Q254 -615 257 -615Q341 -615 400 -584Q458 -553 488 -488Q517 -424 517 -319Q517 -250 508 -196Q500 -143 489 -109Q476 -92 451 -71Q426 -50 398 -32Q369 -13 344 -2Q320 10 308 10Q241 10 190 -8Q138 -25 104 -60Q71 -96 54 -152Q36 -207 36 -284Q36 -350 44 -403Q53 -456 66 -490Q78 -507 98 -526Q119 -546 142 -563ZM250 -61Q272 -56 299 -56Q308 -56 326 -64Q344 -71 360 -80Q377 -89 380 -93Q387 -113 392 -142Q397 -170 400 -209Q402 -248 402 -301Q402 -382 390 -437Q378 -492 348 -520Q319 -548 267 -548H265V-105Q265 -99 260 -84Q256 -74 250 -61ZM738 10Q700 10 665 -14Q631 -37 610 -84Q588 -132 588 -203Q588 -253 595 -296Q603 -338 613 -358Q621 -370 642 -387Q663 -404 688 -421Q712 -438 734 -449Q756 -460 765 -460Q789 -460 821 -455Q852 -449 880 -440L877 -307H811L796 -378Q786 -384 769 -389Q752 -394 739 -394Q735 -394 731 -393Q728 -392 725 -390Q717 -384 710 -359Q704 -335 701 -299Q698 -263 698 -219Q698 -167 709 -134Q720 -101 736 -86Q752 -71 767 -71H880V-25Q863 -19 842 -13Q821 -7 800 -2Q779 3 762 6Q746 10 738 10ZM1077 10Q1030 10 998 -8Q967 -25 952 -55Q937 -85 937 -122Q937 -145 942 -170Q948 -196 961 -219L1171 -248V-308Q1171 -340 1160 -355Q1148 -370 1122 -372Q1109 -373 1086 -373Q1062 -373 1034 -372Q1007 -372 983 -371L969 -388L986 -457Q1020 -459 1050 -460Q1080 -460 1107 -460Q1134 -459 1160 -457Q1175 -455 1194 -441Q1213 -427 1232 -406Q1250 -385 1262 -364Q1275 -343 1275 -328V-65L1311 -50V-7Q1290 -3 1268 0Q1246 4 1229 7Q1212 10 1208 10Q1205 10 1196 3Q1188 -4 1181 -12Q1174 -21 1174 -25V-60Q1158 -48 1142 -35Q1117 -17 1099 -4Q1081 10 1077 10ZM1043 -173Q1042 -166 1041 -157Q1039 -143 1039 -129Q1039 -103 1048 -87Q1057 -71 1088 -71Q1093 -71 1109 -78Q1125 -84 1146 -95Q1158 -101 1171 -108V-200Z"/>
+          </svg>
+        </h1>
+        <p class="chamada"><strong>O sol parou de nascer. Alguém precisa lembrar por quê.</strong></p>
+        <p class="acoes">
+          <a class="botao" href="#lista-de-desejos">Adicionar à lista de desejos</a>
+          <a class="botao botao-leve" href="#universo">Explorar o universo</a>
+        </p>
+        <p class="previsao">Lançamento previsto para o 3º trimestre de 2028.</p>
+      </div>
+
+      <div class="sinopse">
+        <p>Um RPG de ação e aventura em fantasia sombria. No reino de Orvalma, a noite dura há sete anos. Você é Ilca, sineira de uma vila esquecida, que desperta sem sombra e descobre que consegue ouvir as últimas palavras dos mortos. Para trazer a manhã de volta, ela precisa encontrar os três sinos que selaram o céu e decidir o que merece ser lembrado.</p>
+      </div>
+    </section>
+
+    <section id="universo" aria-labelledby="titulo-universo">
+      <div class="prologo faixa">
+        <h2 id="titulo-universo">O universo</h2>
+        <p class="legenda-viva">Há sete anos, o rei Aldemar trocou o amanhecer pela vida da filha. Três sinos selaram o acordo. Desde então, Orvalma vive à luz de lamparinas, e quem morre no escuro não descansa: vira um Oco, um corpo que repete o último gesto até que alguém o ouça.</p>
+      </div>
+
+      <article class="mundo">
+        <div class="faixa dupla">
+          <h3><span>Mundo:</span> um reino preso na mesma noite</h3>
+          <p>Explore regiões interligadas, como os Alagados de Sal, a cidade vertical de Candeal e o Bosque dos Enforcados de Vidro. A luz é território: vilas com lamparinas acesas oferecem abrigo e comércio, enquanto as áreas apagadas mudam de caminhos e de habitantes. Reacender um farol abre rotas, mas também atrai quem lucra com a escuridão.</p>
+        </div>
+        <div class="regioes" role="group" aria-label="Regiões de Orvalma. Ative uma região para reacender o farol.">
+          <button class="regiao" type="button" aria-pressed="false">
+            <img src="assets/cena/regiao-alagados-apagado.webp" alt="Casas sobre palafitas e barcos às escuras numa salina; vultos cobertos esperam parados na água." width="1100" height="1375" loading="lazy">
+            <img class="aceso" src="assets/cena/regiao-alagados-aceso.webp" alt="" width="1100" height="1375" loading="lazy">
+            <span class="nome">Alagados de Sal</span><span class="estado">Reacender o farol</span>
+          </button>
+          <button class="regiao" type="button" aria-pressed="false">
+            <img src="assets/cena/regiao-candeal-apagado.webp" alt="Centenas de casas empilhadas num rochedo, todas apagadas; vultos cobertos parados na escadaria." width="1100" height="1375" loading="lazy">
+            <img class="aceso" src="assets/cena/regiao-candeal-aceso.webp" alt="" width="1100" height="1375" loading="lazy">
+            <span class="nome">Candeal</span><span class="estado">Reacender o farol</span>
+          </button>
+          <button class="regiao" type="button" aria-pressed="false">
+            <img src="assets/cena/regiao-bosque-apagado.webp" alt="Bosque de árvores secas com figuras de vidro penduradas em cordas; vultos cobertos entre os troncos." width="1100" height="1375" loading="lazy">
+            <img class="aceso" src="assets/cena/regiao-bosque-aceso.webp" alt="" width="1100" height="1375" loading="lazy">
+            <span class="nome">Bosque dos Enforcados de Vidro</span><span class="estado">Reacender o farol</span>
+          </button>
+        </div>
+        <p class="faixa aviso so-js" id="farois" role="status">Os faróis estão apagados. Há gente parada no escuro.</p>
+      </article>
+
+      <article class="combate">
+        <div class="arena">
+          <img src="assets/cena/oco-mudo.webp" alt="Um Oco: busto coberto por um véu encharcado que guarda as órbitas, o nariz e a boca aberta de um rosto." width="1300" height="1486" loading="lazy">
+          <img class="ouvido" src="assets/cena/oco-ouvido.webp" alt="" width="1300" height="1486" loading="lazy">
+          <svg class="mira" viewBox="-200 -200 400 400" aria-hidden="true"><circle class="alvo" r="74"/><circle class="golpe" r="74"/></svg>
+        </div>
+        <div class="faixa texto-combate">
+          <h3><span>Combate:</span> aço, chama e escuta</h3>
+          <p>Lute com o malho de sineira, lâminas curtas e uma lanterna que serve de escudo e de arma. Cada inimigo tem um ritmo: aparar no tempo certo faz o sino de Ilca ressoar e quebra a postura do adversário. O óleo da lanterna é limitado, então gastar luz para ferir significa enxergar menos.</p>
+          <div class="duelo so-js">
+            <button class="botao" type="button" id="aparar">Enfrentar o Oco</button>
+            <dl>
+              <div><dt>Postura</dt><dd class="postura" role="img" aria-label="Postura do Oco: 3 de 3"><i></i><i></i><i></i></dd></div>
+              <div><dt>Óleo</dt><dd class="oleo" role="img" aria-label="Óleo da lanterna: 5 de 5"><i></i><i></i><i></i><i></i><i></i></dd></div>
+            </dl>
+            <p class="aviso" id="duelo-aviso" role="status">Apare quando os dois anéis se encontrarem.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="escolhas">
+        <div class="faixa dupla">
+          <h3><span>Escolhas e narrativa:</span> o que você decide lembrar</h3>
+          <p>Ao ouvir um morto, você pode cumprir o último pedido, guardar o segredo ou usá-lo contra os vivos. As decisões alteram alianças entre a Guarda do Pavio, os Barqueiros e a corte sem rosto, mudam o destino de vilas inteiras e levam a finais diferentes, incluindo um em que a noite continua.</p>
+        </div>
+        <div class="vila" data-escolha="antes">
+          <img src="assets/cena/vila-antes.webp" alt="Vila de palafitas às escuras sobre a salina, com três barcos vazios." width="2240" height="960" loading="lazy">
+          <img data-de="cumprir" src="assets/cena/vila-cumprir.webp" alt="" width="2240" height="960" loading="lazy">
+          <img data-de="guardar" src="assets/cena/vila-guardar.webp" alt="" width="2240" height="960" loading="lazy">
+          <img data-de="usar" src="assets/cena/vila-usar.webp" alt="" width="2240" height="960" loading="lazy">
+          <blockquote class="so-js"><p>“Digam aos Barqueiros que a corda não partiu. Fui eu que soltei.”</p></blockquote>
+        </div>
+        <div class="faixa decisao so-js">
+          <fieldset>
+            <legend>O que você faz com as últimas palavras dele?</legend>
+            <label><input type="radio" name="escolha" value="cumprir"> <span>Cumprir o último pedido</span></label>
+            <label><input type="radio" name="escolha" value="guardar"> <span>Guardar o segredo</span></label>
+            <label><input type="radio" name="escolha" value="usar"> <span>Usá-lo contra os vivos</span></label>
+          </fieldset>
+          <div class="consequencia">
+            <p id="consequencia" role="status">A vila espera no escuro. Escolha, e veja o que acontece com ela.</p>
+            <ul aria-label="Alianças">
+              <li data-alianca="guarda"><i style="--v:.5"></i><b>Guarda do Pavio</b><em>observa</em></li>
+              <li data-alianca="barqueiros"><i style="--v:.5"></i><b>Barqueiros</b><em>esperam</em></li>
+              <li data-alianca="corte"><i style="--v:.5"></i><b>Corte sem rosto</b><em>escuta</em></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="trilha">
+        <div class="faixa dupla">
+          <h3><span>Trilha e progressão:</span> os badalos</h3>
+          <p>Fragmentos de sino, chamados badalos, liberam habilidades em três caminhos: Vigília (defesa e suporte), Brasa (dano e fogo) e Murmúrio (furtividade e contato com os Ocos). A trilha musical reage à progressão: cada sino recuperado acrescenta vozes e instrumentos aos temas das regiões.</p>
+        </div>
+        <div class="sinos" role="group" aria-label="Sinos. Cada um acrescenta uma camada à música.">
+          <button class="sino" type="button" data-camada="vigilia" aria-pressed="false">
+            <span class="pendulo"><img class="badalo" src="assets/cena/badalo.webp" alt="" width="700" height="840" loading="lazy"><img src="assets/cena/sino-vigilia.webp" alt="" width="700" height="840" loading="lazy"></span>
+            <span class="nome">Vigília</span><span class="papel">Defesa e suporte</span>
+          </button>
+          <button class="sino" type="button" data-camada="brasa" aria-pressed="false">
+            <span class="pendulo"><img class="badalo" src="assets/cena/badalo.webp" alt="" width="700" height="840" loading="lazy"><img src="assets/cena/sino-brasa.webp" alt="" width="700" height="840" loading="lazy"></span>
+            <span class="nome">Brasa</span><span class="papel">Dano e fogo</span>
+          </button>
+          <button class="sino" type="button" data-camada="murmurio" aria-pressed="false">
+            <span class="pendulo"><img class="badalo" src="assets/cena/badalo.webp" alt="" width="700" height="840" loading="lazy"><img src="assets/cena/sino-murmurio.webp" alt="" width="700" height="840" loading="lazy"></span>
+            <span class="nome">Murmúrio</span><span class="papel">Furtividade e contato com os Ocos</span>
+          </button>
+        </div>
+        <p class="faixa aviso so-js" id="vozes" role="status">Toque um sino para ouvir a voz dele. Os três juntos formam o tema.</p>
+      </article>
+    </section>
+
+    <section id="lista-de-desejos" aria-labelledby="titulo-lista">
+      <div class="inscrever">
+        <h2 id="titulo-lista">Lista de desejos</h2>
+        <p class="convite">Faça seu pré-registro para acompanhar o lançamento de Véspera Oca.</p>
+
+        <form id="inscricao">
+          <div class="campos">
+            <p>
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" pattern=".*\S.*" title="Escreva seu nome" required>
+            </p>
+            <p>
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </p>
+            <p>
+              <label for="plataforma">Plataforma preferida</label>
+              <select id="plataforma" name="plataforma" required>
+                <option value="">Selecione</option>
+                <option>PC</option>
+                <option>PlayStation 5</option>
+                <option>Xbox Series X|S</option>
+              </select>
+            </p>
+            <p class="marcar">
+              <label><input name="novidades" type="checkbox"> Quero receber novidades (opção fictícia)</label>
+            </p>
+            <button class="botao" type="submit" disabled>Entrar na lista de desejos</button>
+            <noscript><p>Ative o JavaScript para testar a inscrição.</p></noscript>
+          </div>
+          <div class="amanheceu">
+            <p id="confirmacao" role="status" tabindex="-1"></p>
+            <button class="botao botao-leve" type="button" id="anoitecer" hidden>Deixar a noite continuar</button>
+          </div>
+        </form>
+        <p class="nota">Demonstração: nenhum dado é enviado ou armazenado.</p>
+      </div>
+
+      <div class="ficha">
+        <table>
+          <caption>Informações de lançamento</caption>
+          <tr><th scope="row">Estúdio</th><td>Estúdio Lanterna Torta (fictício)</td></tr>
+          <tr><th scope="row">Lançamento</th><td>3º trimestre de 2028 (previsão fictícia)</td></tr>
+          <tr><th scope="row">Plataformas</th><td>PC, PlayStation 5, Xbox Series X|S</td></tr>
+          <tr><th scope="row">Classificação</th><td>Não recomendado para menores de 16 anos (fictícia)</td></tr>
+          <tr><th scope="row">Edição Padrão</th><td>Jogo base</td></tr>
+          <tr><th scope="row">Edição Colecionador</th><td>Jogo base, livro de arte, mapa de Orvalma, trilha sonora e réplica do sino de Ilca</td></tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Véspera Oca é um jogo fictício. Estúdio Lanterna Torta, produção demonstrativa.</p>
+  </footer>
+</body>
+</html>

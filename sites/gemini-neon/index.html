@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Véspera Oca — RPG de ação e aventura em fantasia sombria do Estúdio Lanterna Torta. O sol parou de nascer. Alguém precisa lembrar por quê.">
+  <meta name="theme-color" content="#07090d">
+  <title>Véspera Oca | RPG de Fantasia Sombria — Lista de Desejos</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23080a0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e8963a' stroke-width='2.5'/%3E%3Cpath d='M32 14c-6 0-9 5-10 13-1 6-3 10-6 13h32c-3-3-5-7-6-13-1-8-4-13-10-13z' fill='%23c5a46d'/%3E%3Ccircle cx='32' cy='44' r='3.5' fill='%23ffbe5c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#apresentacao">Ir para o conteúdo principal</a>
+
+  <!-- Luz sutil de lanterna que acompanha o ponteiro em telas desktop -->
+  <div class="lantern-cursor" id="lantern-cursor" aria-hidden="true"></div>
+  <!-- Granulação sutil cinematográfica -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       CABEÇALHO FIXO — Navegação Barroca-Minimalista & Controle Acústico
+       ===================================================================== -->
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a class="brand" href="#apresentacao" aria-label="Véspera Oca — Voltar ao início">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <circle cx="20" cy="20" r="16.5" stroke="currentColor" stroke-width="1.2" opacity="0.72"/>
+            <circle cx="20" cy="20" r="12.5" stroke="var(--amber)" stroke-width="0.9" stroke-dasharray="2 3"/>
+            <path d="M20 9.5V12M20 12c-3.8 0-5.6 3.1-6.2 8.2-.5 3.6-1.9 6.1-3.8 7.8h20c-1.9-1.7-3.3-4.2-3.8-7.8C25.6 15.1 23.8 12 20 12Z" fill="currentColor"/>
+            <circle cx="20" cy="30.5" r="2.1" fill="var(--amber-bright)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Véspera Oca</strong>
+          <small>Orvalma · 2028</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <a href="#apresentacao" class="nav-link is-active" data-section-link="apresentacao">
+          <span class="nav-num" aria-hidden="true">I</span>
+          <span>Apresentação</span>
+        </a>
+        <a href="#universo" class="nav-link" data-section-link="universo">
+          <span class="nav-num" aria-hidden="true">II</span>
+          <span>Universo</span>
+        </a>
+        <a href="#lista-de-desejos" class="nav-link nav-link--cta" data-section-link="lista-de-desejos">
+          <span class="nav-num" aria-hidden="true">III</span>
+          <span>Lista de desejos</span>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <button
+          type="button"
+          class="audio-toggle"
+          id="audio-toggle"
+          aria-pressed="false"
+          aria-label="Ativar trilha ambiente e ressonância dos sinos"
+          title="Ativar som ambiente e sinos"
+        >
+          <span class="audio-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="audio-label">Som: desligado</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menu de navegação"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================================================================
+         SEÇÃO 1 DE 3 · #apresentacao (HERO CINEMATOGRÁFICO)
+         =================================================================== -->
+    <section id="apresentacao" class="hero-section" aria-labelledby="titulo-principal">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="assets/img/hero-orvalma.webp"
+          alt=""
+          class="hero-keyart"
+          width="1920"
+          height="1080"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal-on-load">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Estúdio Lanterna Torta · RPG de Ação e Fantasia Sombria</span>
+          </div>
+
+          <h1 id="titulo-principal" class="hero-title reveal-on-load">
+            <span class="hero-title-main">Véspera Oca</span>
+          </h1>
+
+          <div class="ornament-rule reveal-on-load" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg viewBox="0 0 28 16" width="28" height="16" fill="none">
+              <path d="M14 1L18 8L14 15L10 8L14 1Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="14" cy="8" r="2" fill="var(--amber-bright)"/>
+              <path d="M1 8H8M20 8H27" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <span class="ornament-line"></span>
+          </div>
+
+          <p class="hero-tagline reveal-on-load">
+            <strong>O sol parou de nascer. Alguém precisa lembrar por quê.</strong>
+          </p>
+
+          <p class="hero-synopsis reveal-on-load">
+            Um RPG de ação e aventura em fantasia sombria. No reino de Orvalma, a noite dura há sete anos. Você é Ilca, sineira de uma vila esquecida, que desperta sem sombra e descobre que consegue ouvir as últimas palavras dos mortos. Para trazer a manhã de volta, ela precisa encontrar os três sinos que selaram o céu e decidir o que merece ser lembrado.
+          </p>
+
+          <div class="hero-meta reveal-on-load">
+            <p class="release-badge">
+              <span class="release-pulse" aria-hidden="true"></span>
+              Lançamento previsto para o 3º trimestre de 2028.
+            </p>
+            <ul class="platform-pills" aria-label="Plataformas confirmadas">
+              <li>PC</li>
+              <li>PlayStation 5</li>
+              <li>Xbox Series X|S</li>
+            </ul>
+          </div>
+
+          <p class="hero-actions reveal-on-load">
+            <a class="botao botao--primary" href="#lista-de-desejos">
+              <span class="btn-sheen" aria-hidden="true"></span>
+              <span class="btn-label">Adicionar à lista de desejos</span>
+            </a>
+            <a class="botao botao--secondary" href="#universo">
+              <span class="btn-label">Explorar o universo</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </p>
+        </div>
+
+        <!-- Interação exclusiva da Hero: Os Três Sinos que Selaram o Céu -->
+        <aside class="hero-bells-console reveal-on-load" aria-label="Os três sinos que selaram o céu">
+          <div class="bells-console-head">
+            <span class="console-kicker">Relíquia interativa · Toque os selos</span>
+            <span class="bells-counter" id="hero-bells-count">0 / 3 ressoados</span>
+          </div>
+
+          <div class="hero-bells-row" role="group" aria-label="Tocar os três sinos de Orvalma">
+            <button type="button" class="sky-bell-btn" data-bell-index="0" data-bell-freq="174.61" aria-pressed="false">
+              <span class="sky-bell-chain" aria-hidden="true"></span>
+              <svg class="sky-bell-icon" viewBox="0 0 48 56" width="38" height="44" fill="none" aria-hidden="true">
+                <path d="M24 6v5M24 11c-7.5 0-11 5.6-12.2 14.8-.9 6.6-3.3 11.2-6.8 14.2h38c-3.5-3-5.9-7.6-6.8-14.2C35 16.6 31.5 11 24 11Z" stroke="currentColor" stroke-width="1.7" fill="rgba(197,164,109,0.14)"/>
+                <path d="M12 34h24" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+                <circle cx="24" cy="45" r="3.4" fill="currentColor"/>
+              </svg>
+              <span class="sky-bell-roman">I</span>
+              <span class="sky-bell-name">Alvor</span>
+            </button>
+
+            <button type="button" class="sky-bell-btn sky-bell-btn--center" data-bell-index="1" data-bell-freq="130.81" aria-pressed="false">
+              <span class="sky-bell-chain" aria-hidden="true"></span>
+              <svg class="sky-bell-icon" viewBox="0 0 48 56" width="44" height="50" fill="none" aria-hidden="true">
+                <path d="M24 6v5M24 11c-7.5 0-11 5.6-12.2 14.8-.9 6.6-3.3 11.2-6.8 14.2h38c-3.5-3-5.9-7.6-6.8-14.2C35 16.6 31.5 11 24 11Z" stroke="currentColor" stroke-width="1.7" fill="rgba(232,150,58,0.16)"/>
+                <path d="M12 34h24" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+                <circle cx="24" cy="45" r="3.6" fill="currentColor"/>
+              </svg>
+              <span class="sky-bell-roman">II</span>
+              <span class="sky-bell-name">Pacto</span>
+            </button>
+
+            <button type="button" class="sky-bell-btn" data-bell-index="2" data-bell-freq="207.65" aria-pressed="false">
+              <span class="sky-bell-chain" aria-hidden="true"></span>
+              <svg class="sky-bell-icon" viewBox="0 0 48 56" width="38" height="44" fill="none" aria-hidden="true">
+                <path d="M24 6v5M24 11c-7.5 0-11 5.6-12.2 14.8-.9 6.6-3.3 11.2-6.8 14.2h38c-3.5-3-5.9-7.6-6.8-14.2C35 16.6 31.5 11 24 11Z" stroke="currentColor" stroke-width="1.7" fill="rgba(197,164,109,0.14)"/>
+                <path d="M12 34h24" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+                <circle cx="24" cy="45" r="3.4" fill="currentColor"/>
+              </svg>
+              <span class="sky-bell-roman">III</span>
+              <span class="sky-bell-name">Sombra</span>
+            </button>
+          </div>
+
+          <p class="hero-whisper" id="hero-whisper" role="status" aria-live="polite">
+            Toque um sino acima para ouvir o eco do acordo de Aldemar.
+          </p>
+        </aside>
+      </div>
+
+      <a class="scroll-cue" href="#universo" aria-label="Rolar para O universo">
+        <span>Adentrar a noite</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO 2 DE 3 · #universo (CÓDICE VIVO DE ORVALMA · OS 4 PILARES)
+         =================================================================== -->
+    <section id="universo" class="universe-section" aria-labelledby="titulo-universo">
+      <div class="container">
+        <!-- Prólogo de Orvalma -->
+        <div class="section-header reveal">
+          <p class="section-kicker">Crônica do sétimo ano sem manhã</p>
+          <h2 id="titulo-universo" class="section-title">O universo</h2>
+          <div class="ornament-rule ornament-rule--center" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="universe-lead">
+            Há sete anos, o rei Aldemar trocou o amanhecer pela vida da filha. Três sinos selaram o acordo. Desde então, Orvalma vive à luz de lamparinas, e quem morre no escuro não descansa: vira um Oco, um corpo que repete o último gesto até que alguém o ouça.
+          </p>
+        </div>
+
+        <!-- Índice de capítulos dos 4 pilares -->
+        <div class="pillar-index reveal" role="navigation" aria-label="Pilares do universo">
+          <a href="#pilar-mundo" class="pillar-chip"><span>I</span> Mundo</a>
+          <a href="#pilar-combate" class="pillar-chip"><span>II</span> Combate</a>
+          <a href="#pilar-escolhas" class="pillar-chip"><span>III</span> Escolhas</a>
+          <a href="#pilar-badalos" class="pillar-chip"><span>IV</span> Badalos</a>
+        </div>
+
+        <!-- ===============================================================
+             PILAR I · MUNDO: Atlas Interativo + Mecânica "Acender o Farol"
+             =============================================================== -->
+        <article id="pilar-mundo" class="pillar-card pillar-card--world reveal">
+          <div class="pillar-header">
+            <span class="pillar-num" aria-hidden="true">I</span>
+            <div>
+              <p class="pillar-kicker">Geografia da Luz e da Sombra</p>
+              <h3>Mundo: um reino preso na mesma noite</h3>
+            </div>
+          </div>
+
+          <p class="pillar-copy">
+            Explore regiões interligadas, como os Alagados de Sal, a cidade vertical de Candeal e o Bosque dos Enforcados de Vidro. A luz é território: vilas com lamparinas acesas oferecem abrigo e comércio, enquanto as áreas apagadas mudam de caminhos e de habitantes. Reacender um farol abre rotas, mas também atrai quem lucra com a escuridão.
+          </p>
+
+          <div class="atlas-stage" id="atlas-stage" data-beacon="off">
+            <div class="atlas-viewport">
+              <img
+                id="atlas-image"
+                src="assets/img/regiao-alagados.webp"
+                alt="Ilustração sombria dos Alagados de Sal com farol distante refletido em águas salgadas sob névoa"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="atlas-lighting-overlay" aria-hidden="true"></div>
+              <div class="atlas-hud-top">
+                <span class="atlas-region-tag" id="atlas-region-tag">Região I · Costa Submersa</span>
+                <span class="atlas-beacon-pill" id="atlas-beacon-pill">Farol apagado</span>
+              </div>
+              <div class="atlas-caption">
+                <h4 id="atlas-title">Alagados de Sal</h4>
+                <p id="atlas-desc">Planícies salinas espelhadas onde sinos afundados marcam o caminho dos Barqueiros. Sem chama, a maré de neblina esconde cais inteiros e desperta Ocos presos ao remo.</p>
+                <p class="atlas-tactical" id="atlas-tactical">
+                  <strong>Estado da área apagada:</strong> Caminhos alterados pela bruma · Encontro frequente com Ocos errantes · Rotas secretas acessíveis por escuta.
+                </p>
+              </div>
+            </div>
+
+            <div class="atlas-controls">
+              <div class="region-tabs" role="tablist" aria-label="Regiões de Orvalma">
+                <button
+                  type="button"
+                  class="region-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-region="alagados"
+                >
+                  <span class="region-tab-num">01</span>
+                  <span class="region-tab-meta">
+                    <strong>Alagados de Sal</strong>
+                    <small>Águas espelhadas e sinos submersos</small>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="region-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-region="candeal"
+                >
+                  <span class="region-tab-num">02</span>
+                  <span class="region-tab-meta">
+                    <strong>Candeal</strong>
+                    <small>Cidade vertical de pontes e lamparinas</small>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="region-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-region="bosque"
+                >
+                  <span class="region-tab-num">03</span>
+                  <span class="region-tab-meta">
+                    <strong>Bosque dos Enforcados de Vidro</strong>
+                    <small>Árvores retorcidas e relicários translúcidos</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="beacon-switch-box">
+                <div class="beacon-switch-info">
+                  <span class="console-kicker">Território de luz</span>
+                  <p id="beacon-hint">Acenda o farol desta região para ver como a chama transforma o território.</p>
+                </div>
+                <button
+                  type="button"
+                  class="beacon-btn"
+                  id="beacon-toggle"
+                  aria-pressed="false"
+                >
+                  <span class="beacon-flame-dot" aria-hidden="true"></span>
+                  <span id="beacon-btn-label">Reacender o farol</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             PILAR II · COMBATE: Arsenal + Simulador de Cadência e Óleo
+             =============================================================== -->
+        <article id="pilar-combate" class="pillar-card pillar-card--combat reveal">
+          <div class="pillar-header">
+            <span class="pillar-num" aria-hidden="true">II</span>
+            <div>
+              <p class="pillar-kicker">Ritmo, Postura e Luz Finita</p>
+              <h3>Combate: aço, chama e escuta</h3>
+            </div>
+          </div>
+
+          <p class="pillar-copy">
+            Lute com o malho de sineira, lâminas curtas e uma lanterna que serve de escudo e de arma. Cada inimigo tem um ritmo: aparar no tempo certo faz o sino de Ilca ressoar e quebra a postura do adversário. O óleo da lanterna é limitado, então gastar luz para ferir significa enxergar menos.
+          </p>
+
+          <div class="combat-grid">
+            <figure class="combat-visual" id="combat-visual" data-oil-level="full">
+              <img
+                src="assets/img/pilar-combate.webp"
+                alt="Relíquias de combate de Ilca: sino de bronze ressoando, malho de sineira, lâmina curta e lanterna-escudo em chamas"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="combat-darkness-veil" id="combat-darkness-veil" aria-hidden="true"></div>
+              <div class="parry-flash-ring" id="parry-flash-ring" aria-hidden="true"></div>
+              <figcaption class="combat-gear-strip" aria-label="Arsenal de Ilca">
+                <div class="gear-pill">
+                  <strong>Malho de sineira</strong>
+                  <span>Impacto grave · Quebra de guarda</span>
+                </div>
+                <div class="gear-pill">
+                  <strong>Lâminas curtas</strong>
+                  <span>Contra-ataque ágil após o sino</span>
+                </div>
+                <div class="gear-pill">
+                  <strong>Lanterna-escudo</strong>
+                  <span>Defesa, visão e chama ofensiva</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Mini-Simulador Interativo: Cadência do Sino & Óleo da Lanterna -->
+            <div class="combat-lab" aria-label="Demonstração interativa de ritmo de aparar e óleo da lanterna">
+              <div class="lab-head">
+                <span class="console-kicker">Prova de cadência · Aparar no ritmo</span>
+                <span class="lab-badge" id="combat-status-badge">Aguardando golpe</span>
+              </div>
+
+              <div class="rhythm-track" aria-hidden="true">
+                <div class="rhythm-sweetspot">
+                  <span>Janela do Sino</span>
+                </div>
+                <div class="rhythm-cursor" id="rhythm-cursor"></div>
+              </div>
+
+              <div class="combat-meters">
+                <div class="meter-block">
+                  <div class="meter-label">
+                    <span>Postura do Oco</span>
+                    <strong id="posture-value">100%</strong>
+                  </div>
+                  <div class="meter-bar" role="progressbar" aria-label="Postura do inimigo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="posture-bar-wrap">
+                    <span class="meter-fill meter-fill--posture" id="posture-fill" style="width: 100%"></span>
+                  </div>
+                </div>
+
+                <div class="meter-block">
+                  <div class="meter-label">
+                    <span>Óleo da lanterna (visão)</span>
+                    <strong id="oil-value">100%</strong>
+                  </div>
+                  <div class="meter-bar" role="progressbar" aria-label="Óleo restante na lanterna" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="oil-bar-wrap">
+                    <span class="meter-fill meter-fill--oil" id="oil-fill" style="width: 100%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="combat-actions">
+                <button type="button" class="lab-btn lab-btn--parry" id="parry-btn">
+                  Aparar no ritmo
+                </button>
+                <button type="button" class="lab-btn lab-btn--flame" id="burn-oil-btn">
+                  Gastar óleo na chama
+                </button>
+                <button type="button" class="lab-btn lab-btn--reset" id="reset-combat-btn" title="Recarregar óleo e postura">
+                  Reacender
+                </button>
+              </div>
+
+              <p class="lab-feedback" id="combat-feedback" role="status" aria-live="polite">
+                Clique em <strong>Aparar no ritmo</strong> quando o pulso dourado cruzar a janela central — ou gaste óleo da lanterna para ver a escuridão fechar o campo de visão.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             PILAR III · ESCOLHAS: Dilema de um Oco + Alianças das 3 Facções
+             =============================================================== -->
+        <article id="pilar-escolhas" class="pillar-card pillar-card--choices reveal">
+          <div class="pillar-header">
+            <span class="pillar-num" aria-hidden="true">III</span>
+            <div>
+              <p class="pillar-kicker">Memória, Consequência e Finais Múltiplos</p>
+              <h3>Escolhas e narrativa: o que você decide lembrar</h3>
+            </div>
+          </div>
+
+          <p class="pillar-copy">
+            Ao ouvir um morto, você pode cumprir o último pedido, guardar o segredo ou usá-lo contra os vivos. As decisões alteram alianças entre a Guarda do Pavio, os Barqueiros e a corte sem rosto, mudam o destino de vilas inteiras e levam a finais diferentes, incluindo um em que a noite continua.
+          </p>
+
+          <div class="choices-grid">
+            <figure class="choices-visual">
+              <img
+                src="assets/img/pilar-escolhas.webp"
+                alt="Três nichos góticos representando as facções de Orvalma: lanterna da Guarda do Pavio, sino dos Barqueiros e máscara sem feições da Corte sem Rosto"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption class="faction-caption-row">
+                <span>Guarda do Pavio</span>
+                <span>Os Barqueiros</span>
+                <span>Corte sem Rosto</span>
+              </figcaption>
+            </figure>
+
+            <div class="choices-console" aria-label="Simulador de escolha narrativa com um Oco">
+              <div class="whisper-quote-box">
+                <span class="console-kicker">Últimas palavras ouvidas · Oco do Farol de Candeal</span>
+                <blockquote>
+                  “Fechei o reservatório de óleo da ponte norte antes de cair... O capitão vendeu nossa cota à Corte. Não deixe a vila de baixo apagar.”
+                </blockquote>
+              </div>
+
+              <div class="choice-buttons" role="group" aria-label="Escolha o que fazer com a memória do morto">
+                <button type="button" class="choice-btn is-selected" data-choice="cumprir" aria-pressed="true">
+                  <strong>Cumprir o último pedido</strong>
+                  <small>Abrir o reservatório e salvar a vila baixa</small>
+                </button>
+                <button type="button" class="choice-btn" data-choice="guardar" aria-pressed="false">
+                  <strong>Guardar o segredo</strong>
+                  <small>Silenciar a confissão e preservar a travessia</small>
+                </button>
+                <button type="button" class="choice-btn" data-choice="usar" aria-pressed="false">
+                  <strong>Usar contra os vivos</strong>
+                  <small>Entregar o nome do capitão à Corte sem Rosto</small>
+                </button>
+              </div>
+
+              <div class="faction-meters" aria-label="Repercussão nas alianças">
+                <div class="faction-row">
+                  <span class="faction-name">Guarda do Pavio</span>
+                  <div class="meter-bar meter-bar--thin">
+                    <span class="meter-fill meter-fill--pavio" id="faction-pavio" style="width: 78%"></span>
+                  </div>
+                  <strong id="faction-pavio-val">Aliada</strong>
+                </div>
+                <div class="faction-row">
+                  <span class="faction-name">Os Barqueiros</span>
+                  <div class="meter-bar meter-bar--thin">
+                    <span class="meter-fill meter-fill--barqueiros" id="faction-barqueiros" style="width: 54%"></span>
+                  </div>
+                  <strong id="faction-barqueiros-val">Neutra</strong>
+                </div>
+                <div class="faction-row">
+                  <span class="faction-name">Corte sem Rosto</span>
+                  <div class="meter-bar meter-bar--thin">
+                    <span class="meter-fill meter-fill--corte" id="faction-corte" style="width: 24%"></span>
+                  </div>
+                  <strong id="faction-corte-val">Hostil</strong>
+                </div>
+              </div>
+
+              <p class="choice-outcome" id="choice-outcome" role="status" aria-live="polite">
+                <strong>Desfecho na vila:</strong> As lamparinas da vila baixa voltam a queimar e a Guarda do Pavio abre o arsenal para Ilca — mas a Corte fecha seus portões de mármore. <em>Rumo: Alvorada Frágil.</em>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             PILAR IV · TRILHA E PROGRESSÃO: Os 3 Badalos + Trilha Adaptativa
+             =============================================================== -->
+        <article id="pilar-badalos" class="pillar-card pillar-card--badalos reveal">
+          <div class="pillar-header">
+            <span class="pillar-num" aria-hidden="true">IV</span>
+            <div>
+              <p class="pillar-kicker">Árvores de Habilidade &amp; Música Reativa</p>
+              <h3>Trilha e progressão: os badalos</h3>
+            </div>
+          </div>
+
+          <p class="pillar-copy">
+            Fragmentos de sino, chamados badalos, liberam habilidades em três caminhos: Vigília (defesa e suporte), Brasa (dano e fogo) e Murmúrio (furtividade e contato com os Ocos). A trilha musical reage à progressão: cada sino recuperado acrescenta vozes e instrumentos aos temas das regiões.
+          </p>
+
+          <div class="badalos-grid">
+            <!-- Os 3 Caminhos dos Badalos -->
+            <div class="badalos-paths" role="tablist" aria-label="Caminhos de progressão dos badalos">
+              <button type="button" class="badalo-card is-active" role="tab" aria-selected="true" data-path="vigilia">
+                <span class="badalo-sigil" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                    <path d="M24 6L38 13v11c0 9.2-5.8 15.6-14 18-8.2-2.4-14-8.8-14-18V13L24 6Z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="24" cy="23" r="5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M24 14v4M24 28v6" stroke="currentColor" stroke-width="1.3"/>
+                  </svg>
+                </span>
+                <span class="badalo-body">
+                  <strong>Vigília</strong>
+                  <span class="badalo-role">Defesa e suporte</span>
+                  <span class="badalo-detail">Amplia a janela de aparar do sino, conserva óleo da lanterna e cria halos de abrigo contra emboscadas.</span>
+                </span>
+              </button>
+
+              <button type="button" class="badalo-card" role="tab" aria-selected="false" data-path="brasa">
+                <span class="badalo-sigil" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                    <path d="M24 7c5 7.5 11 12.2 11 20.5A11 11 0 1 1 13 27.5C13 21.6 16.4 17 20 13c-.2 3.2 1.2 5.4 3.4 6.2C22 15.2 22.8 10.6 24 7Z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="24" cy="30" r="3.5" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="badalo-body">
+                  <strong>Brasa</strong>
+                  <span class="badalo-role">Dano e fogo</span>
+                  <span class="badalo-detail">Converte óleo da lanterna em aço incandescente, rajadas de chama e ondas de choque que estilhaçam armaduras.</span>
+                </span>
+              </button>
+
+              <button type="button" class="badalo-card" role="tab" aria-selected="false" data-path="murmurio">
+                <span class="badalo-sigil" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                    <circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <circle cx="24" cy="24" r="9.5" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="24" cy="24" r="3" fill="currentColor"/>
+                    <path d="M24 4v5M24 39v5M4 24h5M39 24h5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                </span>
+                <span class="badalo-body">
+                  <strong>Murmúrio</strong>
+                  <span class="badalo-role">Furtividade e contato com os Ocos</span>
+                  <span class="badalo-detail">Apaga passos na escuridão, escuta memórias à distância e acalma Ocos sem erguer o malho.</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Painel de detalhe do caminho + Console de Trilha Adaptativa -->
+            <div class="badalo-stage" id="badalo-stage" data-active-path="vigilia">
+              <div class="badalo-skill-box">
+                <span class="console-kicker" id="badalo-kicker">Caminho da Vigília · Badalo de Bronze</span>
+                <h4 id="badalo-skill-title">Eco das Sentinelas</h4>
+                <p id="badalo-skill-desc">Um aparar perfeito libera uma onda sonora que repele múltiplos Ocos e restaura parte do óleo da lanterna sem quebrar sua guarda.</p>
+                <div class="badalo-traits" id="badalo-traits">
+                  <span>Postura +35%</span>
+                  <span>Consumo de óleo −20%</span>
+                  <span>Ressonância em área</span>
+                </div>
+              </div>
+
+              <div class="soundtrack-console">
+                <div class="soundtrack-head">
+                  <div>
+                    <span class="console-kicker">Trilha adaptativa de Orvalma</span>
+                    <h4>Camadas por sinos recuperados</h4>
+                  </div>
+                  <span class="soundtrack-count" id="ost-bell-status">1 / 3 sinos ativos</span>
+                </div>
+
+                <div class="ost-bell-selector" role="group" aria-label="Simular número de sinos recuperados na trilha sonora">
+                  <button type="button" class="ost-step" data-ost-level="0" aria-pressed="false">0 Sinos</button>
+                  <button type="button" class="ost-step is-active" data-ost-level="1" aria-pressed="true">1 Sino</button>
+                  <button type="button" class="ost-step" data-ost-level="2" aria-pressed="false">2 Sinos</button>
+                  <button type="button" class="ost-step" data-ost-level="3" aria-pressed="false">3 Sinos</button>
+                </div>
+
+                <ul class="ost-layers" id="ost-layers" aria-label="Instrumentos ativos na camada atual">
+                  <li class="is-lit" data-layer="0"><span>Base</span> Bordão grave e brisa dos Alagados</li>
+                  <li class="is-lit" data-layer="1"><span>Sino I</span> Badalada grave de bronze em ré menor</li>
+                  <li data-layer="2"><span>Sino II</span> Cordas friccionadas em cadência fúnebre</li>
+                  <li data-layer="3"><span>Sino III</span> Coro espectral e harmônicos da manhã</li>
+                </ul>
+
+                <p class="ost-note" id="ost-note">
+                  Clique em qualquer nível de sino (ou ative o som no topo) para ouvir as camadas musicais sintetizadas em tempo real.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO 3 DE 3 · #lista-de-desejos (EDIÇÕES, DOSSIÊ & PRÉ-REGISTRO)
+         =================================================================== -->
+    <section id="lista-de-desejos" class="wishlist-section" aria-labelledby="titulo-lista">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Pré-registro oficial · Previsão 2028</p>
+          <h2 id="titulo-lista" class="section-title">Lista de desejos</h2>
+          <div class="ornament-rule ornament-rule--center" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="wishlist-lead">
+            Faça seu pré-registro para acompanhar o lançamento de Véspera Oca.
+          </p>
+        </div>
+
+        <div class="wishlist-layout">
+          <!-- Coluna Esquerda: Vitrine das Edições + Tabela de Informações de Lançamento -->
+          <div class="dossier-column reveal">
+            <div class="editions-showcase">
+              <div class="editions-toggle" role="tablist" aria-label="Comparar edições de Véspera Oca">
+                <button type="button" class="edition-tab" role="tab" aria-selected="false" data-edition="padrao">
+                  Edição Padrão
+                </button>
+                <button type="button" class="edition-tab is-active" role="tab" aria-selected="true" data-edition="colecionador">
+                  Edição Colecionador
+                </button>
+              </div>
+
+              <figure class="edition-art-frame">
+                <img
+                  src="assets/img/edicao-colecionador.webp"
+                  alt="Vitrine da Edição Colecionador de Véspera Oca contendo réplica do sino de Ilca, livro de arte, caixa metálica, mapa de Orvalma e trilha sonora em vinil"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <figcaption class="edition-art-badge" id="edition-art-badge">
+                  Destaque: Réplica do sino de Ilca + 4 itens físicos
+                </figcaption>
+              </figure>
+
+              <div class="edition-contents" id="edition-contents">
+                <h3 class="edition-subtitle" id="edition-subtitle">Edição Colecionador</h3>
+                <ul class="edition-list" id="edition-list">
+                  <li>Jogo base completo</li>
+                  <li>Livro de arte em capa dura</li>
+                  <li>Mapa ilustrado de Orvalma</li>
+                  <li>Trilha sonora oficial</li>
+                  <li>Réplica em bronze do sino de Ilca</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Tabela Semântica Preservada Integralmente -->
+            <div class="launch-table-wrap">
+              <table class="launch-table">
+                <caption>Informações de lançamento</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">Estúdio</th>
+                    <td>Estúdio Lanterna Torta (fictício)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Lançamento</th>
+                    <td>3º trimestre de 2028 (previsão fictícia)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Plataformas</th>
+                    <td>PC, PlayStation 5, Xbox Series X|S</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Classificação</th>
+                    <td>
+                      <span class="rating-cell">
+                        <span class="rating-badge-16" aria-hidden="true">16</span>
+                        <span>Não recomendado para menores de 16 anos (fictícia)</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Edição Padrão</th>
+                    <td>Jogo base</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Edição Colecionador</th>
+                    <td>Jogo base, livro de arte, mapa de Orvalma, trilha sonora e réplica do sino de Ilca</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Ritual de Inscrição na Lista de Desejos -->
+          <div class="form-column reveal">
+            <div class="ledger-card">
+              <div class="ledger-corner ledger-corner--tl" aria-hidden="true"></div>
+              <div class="ledger-corner ledger-corner--tr" aria-hidden="true"></div>
+              <div class="ledger-corner ledger-corner--bl" aria-hidden="true"></div>
+              <div class="ledger-corner ledger-corner--br" aria-hidden="true"></div>
+
+              <div class="ledger-head">
+                <span class="console-kicker">Registro da Vigília</span>
+                <h3>Entre na lista de desejos</h3>
+                <p>Garanta seu lugar entre os primeiros a receber notícias de Orvalma quando os sinos voltarem a dobrar.</p>
+              </div>
+
+              <form id="inscricao" class="wishlist-form">
+                <p class="field-group">
+                  <label for="nome">Nome</label>
+                  <input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Como prefere ser chamado?"
+                    pattern=".*\S.*"
+                    required
+                  >
+                </p>
+
+                <p class="field-group">
+                  <label for="email">E-mail</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="voce@exemplo.com"
+                    required
+                  >
+                </p>
+
+                <p class="field-group">
+                  <label for="plataforma">Plataforma preferida</label>
+                  <span class="platform-quick-picks" role="group" aria-label="Atalho para escolher plataforma">
+                    <button type="button" class="plat-pick" data-plat="PC">PC</button>
+                    <button type="button" class="plat-pick" data-plat="PlayStation 5">PS5</button>
+                    <button type="button" class="plat-pick" data-plat="Xbox Series X|S">Xbox X|S</button>
+                  </span>
+                  <select id="plataforma" name="plataforma" required>
+                    <option value="">Selecione</option>
+                    <option>PC</option>
+                    <option>PlayStation 5</option>
+                    <option>Xbox Series X|S</option>
+                  </select>
+                </p>
+
+                <p class="field-check">
+                  <label class="checkbox-label">
+                    <input name="novidades" type="checkbox">
+                    <span>Quero receber novidades (opção fictícia)</span>
+                  </label>
+                </p>
+
+                <button type="submit" class="botao botao--primary botao--full" disabled>
+                  <span class="btn-sheen" aria-hidden="true"></span>
+                  <span class="btn-label">Entrar na lista de desejos</span>
+                </button>
+
+                <noscript>
+                  <p class="noscript-note">Ative o JavaScript para testar a inscrição.</p>
+                </noscript>
+
+                <p id="confirmacao" class="confirmacao-box" role="status" aria-live="polite"></p>
+              </form>
+
+              <p class="demo-disclaimer">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M10 9v5M10 6.2v.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Demonstração: nenhum dado é enviado ou armazenado.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ EDITORIAL · Estúdio Lanterna Torta
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-emblem" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="36" height="36" fill="none">
+            <path d="M22 4L34 14v16L22 40 10 30V14L22 4Z" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M22 14c2.8 4.4 5.5 6.8 5.5 11a5.5 5.5 0 0 1-11 0c0-4.2 2.7-6.6 5.5-11Z" fill="var(--amber)"/>
+          </svg>
+        </span>
+        <div>
+          <p class="footer-studio">Estúdio Lanterna Torta</p>
+          <p class="footer-disclaimer">Véspera Oca é um jogo fictício. Estúdio Lanterna Torta, produção demonstrativa.</p>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span class="rating-badge-16 rating-badge-16--lg" title="Não recomendado para menores de 16 anos (fictícia)">16</span>
+        <a class="back-to-top" href="#apresentacao">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
